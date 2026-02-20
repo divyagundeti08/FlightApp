@@ -1,0 +1,49 @@
+@model FlightApp.Models.Flight
+
+<h2>Add / Edit Flight</h2>
+
+<form asp-action="AddEdit" method="post">
+    <div class="mb-2">
+        <label asp-for="FlightNumber"></label>
+        @if (string.IsNullOrEmpty(Model.FlightNumber))
+{
+    <input asp-for="FlightNumber" class="form-control" />
+}
+else
+{
+    <input asp-for="FlightNumber" class="form-control" readonly />
+}
+        <span asp-validation-for="FlightNumber" class="text-danger"></span>
+    </div>
+
+    <div class="mb-2">
+        <label asp-for="From"></label>
+        <input asp-for="From" class="form-control" />
+        <span asp-validation-for="From" class="text-danger"></span>
+    </div>
+
+    <div class="mb-2">
+        <label asp-for="To"></label>
+        <input asp-for="To" class="form-control" />
+        <span asp-validation-for="To" class="text-danger"></span>
+    </div>
+
+    <div class="mb-2">
+        <label asp-for="Date"></label>
+        <input asp-for="Date" type="date" class="form-control" />
+        <span asp-validation-for="Date" class="text-danger"></span>
+    </div>
+
+    <div class="mb-2">
+        <label asp-for="Price"></label>
+        <input asp-for="Price" class="form-control" />
+        <span asp-validation-for="Price" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-success">Save</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

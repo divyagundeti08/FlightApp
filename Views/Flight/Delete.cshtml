@@ -1,0 +1,14 @@
+@model FlightApp.Models.Flight
+
+<h2 class="text-primary">Confirm Delete</h2>
+
+<div class="alert alert-warning">
+    Are you sure you want to delete flight @Model.FlightNumber?
+</div>
+
+<form asp-action="DeleteConfirmed" method="post">
+    <input type="hidden" asp-for="FlightNumber" />
+    
+    <button type="submit" class="btn btn-primary">Delete</button>
+    <a asp-action="Index" class="btn btn-success">Cancel</a>
+</form>
