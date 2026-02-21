@@ -27,11 +27,10 @@ namespace FlightApp.Controllers
     if (string.IsNullOrEmpty(id))
         return View(new Flight());
 
-    // Extract FlightNumber from slug
     string flightNumber = id.Split('-')[0].ToUpper();
 
     var flight = _context.Flights
-        .FirstOrDefault(f => f.FlightNumber.ToUpper() == flightNumber);
+        .FirstOrDefault(f => f.FlightNumber == flightNumber);
 
     if (flight == null)
         return NotFound();
@@ -47,8 +46,8 @@ public IActionResult AddEdit(Flight flight)
     if (!ModelState.IsValid)
         return View(flight);
 
-    // Force FlightNumber to lowercase before saving
-    flight.FlightNumber = flight.FlightNumber.ToLower();
+    // Store consistently in uppercase
+    flight.FlightNumber = flight.FlightNumber.ToUpper();
 
     var existingFlight = _context.Flights
         .FirstOrDefault(f => f.FlightNumber == flight.FlightNumber);
@@ -68,7 +67,6 @@ public IActionResult AddEdit(Flight flight)
     _context.SaveChanges();
     return RedirectToAction("Index");
 }
-
 
 
         // GET
