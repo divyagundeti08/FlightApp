@@ -6,7 +6,7 @@
     Are you sure you want to delete flight @Model.FlightNumber?
 </div>
 
-<form asp-action="DeleteConfirmed" method="post">
+<form asp-action="Delete" method="post">
     <input type="hidden" asp-for="FlightNumber" />
     
     <button type="submit" class="btn btn-primary">Delete</button>

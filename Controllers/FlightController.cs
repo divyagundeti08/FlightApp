@@ -23,7 +23,7 @@ namespace FlightApp.Controllers
 
         // ADD OR EDIT (GET)
         public IActionResult AddEdit(string? id)
-{
+    {
     if (string.IsNullOrEmpty(id))
         return View(new Flight());
 
@@ -70,16 +70,17 @@ public IActionResult AddEdit(Flight flight)
 
 
         // GET
+// GET
 public IActionResult Delete(string id)
 {
     if (string.IsNullOrEmpty(id))
         return RedirectToAction("Index");
 
-    // Extract FlightNumber from slug
-    string flightNumber = id.Split('-')[0].ToUpper();
+    string flightNumber = id.Split('-')[0];
 
     var flight = _context.Flights
-        .FirstOrDefault(f => f.FlightNumber.ToUpper() == flightNumber);
+        .FirstOrDefault(f => 
+            f.FlightNumber.ToUpper() == flightNumber.ToUpper());
 
     if (flight == null)
         return NotFound();
@@ -88,12 +89,13 @@ public IActionResult Delete(string id)
 }
 
 // POST
-[HttpPost]
+[HttpPost, ActionName("Delete")]
 [ValidateAntiForgeryToken]
 public IActionResult DeleteConfirmed(string FlightNumber)
 {
     var flight = _context.Flights
-        .FirstOrDefault(f => f.FlightNumber == FlightNumber.ToLower());
+        .FirstOrDefault(f => 
+            f.FlightNumber.ToUpper() == FlightNumber.ToUpper());
 
     if (flight == null)
         return NotFound();
