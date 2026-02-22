@@ -52,3 +52,4 @@ global.json.lock
 
 ## Ignore local tools manifest lock 
 dotnet-tools.json.lock
+*.sqlite
