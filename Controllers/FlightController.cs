@@ -1,6 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
 using FlightApp.Models;
-using FlightApp.Data;
 using System.Linq;
 
 namespace FlightApp.Controllers

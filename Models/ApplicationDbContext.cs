@@ -2,7 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using FlightApp.Models;
 using System;
 
-namespace FlightApp.Data
+namespace FlightApp.Models
 {
     
     public class ApplicationDbContext : DbContext

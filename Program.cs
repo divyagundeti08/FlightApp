@@ -1,4 +1,4 @@
-using FlightApp.Data;
+using FlightApp.Models;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
